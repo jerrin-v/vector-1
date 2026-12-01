@@ -23,15 +23,12 @@ button:hover:not(:disabled){transform:scale(1.025,1.06)}button:disabled{opacity:
 #msg{min-height:1.4em;margin:12px 0 0;font-size:.85rem;letter-spacing:-.3px;font-weight:400;color:#ff9b9b}
 .note{margin:6px 0 0;font-size:.85rem;letter-spacing:-.3px;color:rgba(255,255,255,.5)}
 .media{position:relative;z-index:1;flex:1;min-height:0;width:min(820px,calc(100% - 40px));margin:clamp(12px,3vh,36px) auto 0;display:flex;align-items:flex-end;justify-content:center}
-.media img{width:100%;max-height:52vh;object-fit:contain;object-position:center bottom;}
+.media img{width:100%;max-height:min(62vh,640px);object-fit:contain;object-position:center bottom}
 @keyframes rise{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
 @keyframes arrive{from{opacity:0;transform:translateY(60px) scale(.94)}to{opacity:1;transform:none}}
 .eyebrow,h1,.lead,form,#msg,.note{animation:rise .9s cubic-bezier(.2,.75,.35,1) both}h1{animation-delay:.12s}.lead{animation-delay:.26s}form,#msg,.note{animation-delay:.38s}
 .media img{animation:arrive 1.3s cubic-bezier(.2,.75,.35,1) .3s both}
-@media(min-width:1024px){.hero{flex-direction:row;align-items:center;text-align:left;height:100vh;height:100svh;min-height:640px}
-.text{flex:none;width:42%;padding:0 0 4vh 20px}.lead{margin-left:0;margin-right:0}form{justify-content:flex-start}
-.media{flex:none;width:58%;height:calc(100% - 3vh);margin:0;padding-right:clamp(12px,2vw,40px);align-items:center}.media img{height:100%;max-height:none;object-position:center}
-h1{font-size:clamp(32px,5.6vw,80px)}.lead{font-size:clamp(18px,1.7vw,26px)}.eyebrow{font-size:.85rem}}
+@media(min-width:1024px){h1{font-size:clamp(32px,5.6vw,80px)}.lead{font-size:clamp(18px,1.7vw,26px)}.eyebrow{font-size:.85rem}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head>
 <body><main class="hero"><div class="glow" aria-hidden="true"></div>
