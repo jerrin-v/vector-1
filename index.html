@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Private preview</title><meta name="robots" content="noindex,nofollow">
+<style>
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(a/Inter-Regular.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:300;font-display:swap;src:url(a/Inter-Light.woff2) format('woff2')}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:#f8f8f8;color:#171717;font-family:Inter,system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;font-weight:300;letter-spacing:-.2px;-webkit-font-smoothing:antialiased;display:flex;align-items:center;justify-content:center;padding:20px}
+main{width:min(400px,100%);display:flex;flex-direction:column;gap:20px}
+h1{margin:0;font-size:28px;font-weight:400;letter-spacing:-1.5px;line-height:1.02}
+p{margin:0;font-size:.85rem;letter-spacing:-.3px;color:#6b6b6b;line-height:1.4}
+form{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+label{font-size:.85rem;letter-spacing:-.3px;color:#6b6b6b}
+input{display:block;width:100%;background:#ececec;border:0;border-radius:8px;padding:16px 24px;color:#111;font:inherit;font-size:14px}
+input:focus{outline:1px solid #111}
+button{border:0;border-radius:8px;background:#000;color:#fff;padding:16px;font:inherit;font-weight:400;font-size:14px;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+#msg{min-height:1.4em;color:#ac2222}
+</style></head>
+<body><main>
+<h1>Private preview</h1>
+<p>This preview is for invited reviewers. Enter the password you were given.</p>
+<form id="f" autocomplete="off">
+<label for="p">Password</label>
+<input id="p" type="password" autocomplete="current-password" required autofocus>
+<button id="b" type="submit">Open</button>
+<p id="msg" role="alert"></p>
+</form>
+<noscript><p>This page needs JavaScript to unlock the preview.</p></noscript>
+</main>
+<script>
+(function () {
+  var f = document.getElementById('f'), p = document.getElementById('p'), b = document.getElementById('b'), msg = document.getElementById('msg');
+  function say(t) { msg.textContent = t; b.disabled = false; b.textContent = 'Open'; }
+  function hex(h) { var a = new Uint8Array(h.length / 2); for (var i = 0; i < a.length; i++) a[i] = parseInt(h.substr(i * 2, 2), 16); return a; }
+  function store(key) { return new Promise(function (ok, no) { var r = indexedDB.open('v1', 1); r.onupgradeneeded = function () { r.result.createObjectStore('k'); }; r.onerror = function () { no(r.error); };
+    r.onsuccess = function () { var t = r.result.transaction('k', 'readwrite'); t.objectStore('k').put(key, 'key'); t.oncomplete = ok; t.onerror = function () { no(t.error); }; }; }); }
+  if (!('serviceWorker' in navigator) || !window.crypto || !crypto.subtle || !window.indexedDB) { say('This browser cannot open the preview. Use a current Chrome, Edge, Safari or Firefox, not a private window.'); b.disabled = true; return; }
+  var ready = navigator.serviceWorker.register('sw.js').then(function () { return navigator.serviceWorker.ready; });
+  f.addEventListener('submit', function (e) {
+    e.preventDefault(); msg.textContent = ''; b.disabled = true; b.textContent = 'Opening';
+    var key;
+    fetch('d/k.json').then(function (r) { return r.json(); }).then(function (k) {
+      return crypto.subtle.importKey('raw', new TextEncoder().encode(p.value), 'PBKDF2', false, ['deriveKey']).then(function (base) {
+        return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: hex(k.salt), iterations: k.rounds, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']); });
+    }).then(function (k) { key = k; return fetch('d/m.bin'); }).then(function (r) { return r.arrayBuffer(); }).then(function (buf) {
+      var a = new Uint8Array(buf); return crypto.subtle.decrypt({ name: 'AES-GCM', iv: a.subarray(0, 12) }, key, a.subarray(12));
+    }).then(function () { return store(key); }).then(function () { return ready; }).then(function (reg) {
+      if (reg.active) reg.active.postMessage('unlock'); p.value = ''; location.href = 's/index.html';
+    }).catch(function (err) { say(err && err.name === 'OperationError' ? 'That password is not right.' : 'Could not open the preview. Reload the page and try again.'); });
+  });
+})();
+</script></body></html>
