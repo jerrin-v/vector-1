@@ -1,37 +1,37 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Vector 1. Private preview</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#ffffff"><link rel="icon" href="a/mark.svg">
+<title>Vector 1. Private preview</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#000000"><link rel="icon" href="a/mark.svg">
 <style>
 @font-face{font-family:Inter;font-weight:300;font-display:swap;src:url(a/Inter-Light.woff2) format('woff2')}
 @font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(a/Inter-Regular.woff2) format('woff2')}
 @font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(a/Inter-SemiBold.woff2) format('woff2')}
 *{box-sizing:border-box}html,body{height:100%}
-body{margin:0;color:#171717;font-family:Inter,system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;font-weight:300;letter-spacing:-.2px;-webkit-font-smoothing:antialiased;background:#fff;overflow-x:hidden}
-.hero{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;background:radial-gradient(circle,rgba(0,0,0,.11) 1px,transparent 1.3px) 0 0/18px 18px,linear-gradient(180deg,#fff 0%,#fff 55%,#f4f4f5 100%);padding:68px 0 0}
-.glow{position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 40%,rgba(255,255,255,.94),rgba(255,255,255,0) 75%);pointer-events:none}
-.brand{position:absolute;left:20px;top:0;height:68px;display:flex;align-items:center;gap:9px;font-size:18px;font-weight:400;letter-spacing:-.8px;z-index:3}.brand img{width:26px;height:26px}
+body{margin:0;color:#fff;font-family:Inter,system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;font-weight:300;letter-spacing:-.2px;-webkit-font-smoothing:antialiased;background:#000;overflow-x:hidden}
+.hero{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;background:#000;padding:68px 0 0}
+.glow{display:none}
+.brand{position:absolute;left:20px;top:0;height:68px;display:flex;align-items:center;gap:9px;font-size:18px;font-weight:400;letter-spacing:-.8px;z-index:3}.brand img{width:26px;height:26px;filter:invert(1) brightness(2)}
 .text{position:relative;z-index:2;width:100%;padding:clamp(28px,6vh,72px) 20px 0}
-.eyebrow{display:block;font-size:clamp(13.6px,3.6vw,16px);letter-spacing:-.5px;font-weight:400;color:#767676;margin-bottom:18px}
-h1{margin:0;font-size:clamp(46px,13vw,80px);font-weight:600;letter-spacing:-.04em;line-height:.98}h1 span{color:#1d4e89}
-.lead{margin:clamp(16px,2vw,26px) auto 0;font-size:clamp(18px,4.6vw,24px);font-weight:400;letter-spacing:-.6px;line-height:1.2;color:#3c3c3c;max-width:22em}
+.eyebrow{display:block;font-size:clamp(13.6px,3.6vw,16px);letter-spacing:-.5px;font-weight:400;color:rgba(255,255,255,.62);margin-bottom:18px}
+h1{margin:0;font-size:clamp(46px,13vw,80px);font-weight:600;letter-spacing:-.04em;line-height:.98}h1 span{color:#8db6ff}
+.lead{margin:clamp(16px,2vw,26px) auto 0;font-size:clamp(18px,4.6vw,24px);font-weight:400;letter-spacing:-.6px;line-height:1.2;color:rgba(255,255,255,.78);max-width:22em}
 form{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:26px}
 label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
-input{width:220px;max-width:100%;background:#fff;border:1px solid rgba(0,0,0,.22);border-radius:100px;padding:10px 18px;color:#111;font:inherit;font-weight:400;font-size:13px;letter-spacing:normal}
-input::placeholder{color:#8a8a8a}input:focus{outline:none;border-color:#000}
-button{border:1px solid #000;border-radius:100px;background:#000;color:#fff;padding:10px 24px;min-width:94px;font:inherit;font-weight:400;font-size:13px;letter-spacing:normal;cursor:pointer;transition:transform .2s cubic-bezier(.2,.75,.35,1)}
+input{width:220px;max-width:100%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);border-radius:100px;padding:10px 18px;color:#fff;font:inherit;font-weight:400;font-size:13px;letter-spacing:normal}
+input::placeholder{color:rgba(255,255,255,.55)}input:focus{outline:none;border-color:#fff}
+button{border:1px solid #fff;border-radius:100px;background:#fff;color:#000;padding:10px 24px;min-width:94px;font:inherit;font-weight:400;font-size:13px;letter-spacing:normal;cursor:pointer;transition:transform .2s cubic-bezier(.2,.75,.35,1)}
 button:hover:not(:disabled){transform:scale(1.025,1.06)}button:disabled{opacity:.6;cursor:wait}
-#msg{min-height:1.4em;margin:12px 0 0;font-size:.85rem;letter-spacing:-.3px;font-weight:400;color:#ac2222}
-.note{margin:6px 0 0;font-size:.85rem;letter-spacing:-.3px;color:#767676}
+#msg{min-height:1.4em;margin:12px 0 0;font-size:.85rem;letter-spacing:-.3px;font-weight:400;color:#ff9b9b}
+.note{margin:6px 0 0;font-size:.85rem;letter-spacing:-.3px;color:rgba(255,255,255,.5)}
 .media{position:relative;z-index:1;flex:1;min-height:0;width:min(820px,calc(100% - 40px));margin:clamp(12px,3vh,36px) auto 0;display:flex;align-items:flex-end;justify-content:center}
-.media img{width:100%;max-height:52vh;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 30px 40px rgba(0,0,0,.14))}
+.media img{width:100%;max-height:52vh;object-fit:contain;object-position:center bottom;}
 @keyframes rise{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
 @keyframes arrive{from{opacity:0;transform:translateY(60px) scale(.94)}to{opacity:1;transform:none}}
 .eyebrow,h1,.lead,form,#msg,.note{animation:rise .9s cubic-bezier(.2,.75,.35,1) both}h1{animation-delay:.12s}.lead{animation-delay:.26s}form,#msg,.note{animation-delay:.38s}
 .media img{animation:arrive 1.3s cubic-bezier(.2,.75,.35,1) .3s both}
 @media(min-width:1024px){.hero{flex-direction:row;align-items:center;text-align:left;height:100vh;height:100svh;min-height:640px}
-.text{flex:none;width:42%;padding:0 0 4vh clamp(24px,5.5vw,110px)}.lead{margin-left:0;margin-right:0}form{justify-content:flex-start}
+.text{flex:none;width:42%;padding:0 0 4vh 20px}.lead{margin-left:0;margin-right:0}form{justify-content:flex-start}
 .media{flex:none;width:58%;height:calc(100% - 3vh);margin:0;padding-right:clamp(12px,2vw,40px);align-items:center}.media img{height:100%;max-height:none;object-position:center}
-.glow{background:radial-gradient(45% 60% at 22% 50%,rgba(255,255,255,.95),rgba(255,255,255,0) 80%)}h1{font-size:clamp(32px,5.6vw,80px)}.lead{font-size:clamp(18px,1.7vw,26px)}.eyebrow{font-size:.85rem}}
+h1{font-size:clamp(32px,5.6vw,80px)}.lead{font-size:clamp(18px,1.7vw,26px)}.eyebrow{font-size:.85rem}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head>
 <body><main class="hero"><div class="glow" aria-hidden="true"></div>
