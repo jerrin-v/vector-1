@@ -11,16 +11,15 @@ The last 3 updates pushed here, newest first.
 <!-- latest-updates:start -->
 | Updated | Change | Version | Commit |
 | --- | --- | --- | --- |
+| Wed 02 Dec 2026, 1:44:45 PM UAE<br><sub>Wed 02 Dec 2026, 9:44:45 AM UTC</sub> | One style only (Style 4): other styles and the style switch removed, password screen restyled to match | v1.0.16 | [`5a36733`](https://github.com/jerrin-v/vector-1/commit/5a3673314fc8c3b77e3774da696b017da0aec3c3) |
 | Wed 02 Dec 2026, 1:22:16 PM UAE<br><sub>Wed 02 Dec 2026, 9:22:16 AM UTC</sub> | Style switch opens the home page of the chosen style | v1.0.15 | [`e2cb049`](https://github.com/jerrin-v/vector-1/commit/e2cb049967a4b049f3f29b319dbb1b4c24a28390) |
 | Wed 02 Dec 2026, 1:17:43 PM UAE<br><sub>Wed 02 Dec 2026, 9:17:43 AM UTC</sub> | Style switch opens the same page in the chosen style | v1.0.14 | [`ba67c7f`](https://github.com/jerrin-v/vector-1/commit/ba67c7f0e71830f9ded2fddeaf08fe42a29c2cbb) |
-| Wed 02 Dec 2026, 1:07:12 PM UAE<br><sub>Wed 02 Dec 2026, 9:07:12 AM UTC</sub> | Style 4: aligned hero, two-line titles, no repeated content across pages; updates now show without clearing the browser | v1.0.13 | [`6a3b860`](https://github.com/jerrin-v/vector-1/commit/6a3b8608edc696c96945e4dead7a3f1c6111ef44) |
 <!-- latest-updates:end -->
 
 ## Open it
 
 1. **Open the website** above in Chrome, Edge, Firefox or Safari.
 2. **Enter the password.** The pages are unlocked in your browser and stay open on that device.
-3. **Pick a design.** The Contact page has a switch between the website styles; the choice is remembered on that device.
 
 ## What is here
 
