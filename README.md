@@ -11,9 +11,9 @@ The last 3 updates pushed here, newest first.
 <!-- latest-updates:start -->
 | Updated | Change | Version | Commit |
 | --- | --- | --- | --- |
-| Wed 02 Dec 2026, 7:00:15 PM UAE<br><sub>Wed 02 Dec 2026, 3:00:15 PM UTC</sub> | Fix: parts guide download works on the locked site (file is fetched through the unlock worker and saved from memory) | v1.0.22 | [`78280dd`](https://github.com/jerrin-v/vector-1/commit/78280dd6914a3b74e74402513378589e03f0eafd) |
-| Wed 02 Dec 2026, 6:56:11 PM UAE<br><sub>Wed 02 Dec 2026, 2:56:11 PM UTC</sub> | Parts guide PDF (12 pages, cover, every outside and inside part) with a download button in the Technology viewer | v1.0.21 | [`380b240`](https://github.com/jerrin-v/vector-1/commit/380b240b9dadaac5f3754e1e483bfc1142223961) |
-| Wed 02 Dec 2026, 6:35:01 PM UAE<br><sub>Wed 02 Dec 2026, 2:35:01 PM UTC</sub> | Every page top like Home: full screen height, same title size, picture filling the space, scroll-down arrow; new Specifications title and picture; laptop in the Software page top | v1.0.20 | [`5402643`](https://github.com/jerrin-v/vector-1/commit/54026439ce1c97b32e1f286cafb115d67f9a90ab) |
+| Wed 02 Dec 2026, 8:06:53 PM UAE<br><sub>Wed 02 Dec 2026, 4:06:53 PM UTC</sub> | No key in the repo: keys/ removed, the seal script takes the key from outside the repo | v1.0.25 | [`4452c8d`](https://github.com/jerrin-v/vector-1/commit/4452c8d00a7f0b18c90beac95539a5ffb5d9e879) |
+| Wed 02 Dec 2026, 7:47:52 PM UAE<br><sub>Wed 02 Dec 2026, 3:47:52 PM UTC</sub> | Sign-in list rules like the other repos (notes, empty lines, line-numbered errors); sign-in page mentions the user name | v1.0.24 | [`3121bfa`](https://github.com/jerrin-v/vector-1/commit/3121bfa63dc6870bc027ba8ed8a81f05d27e526b) |
+| Wed 02 Dec 2026, 7:40:22 PM UAE<br><sub>Wed 02 Dec 2026, 3:40:22 PM UTC</sub> | Sealed with age like the other repos: website in backup/, published by a workflow from the SITE_BACKUP_KEY and SITE_USERS secrets; sign-in with user name and password, no password in the repo | v1.0.23 | [`e4c9458`](https://github.com/jerrin-v/vector-1/commit/e4c94586a661a234b7131d9c68540ed8e5d98871) |
 <!-- latest-updates:end -->
 
 ## Open it
