@@ -11,9 +11,9 @@ The last 3 updates pushed here, newest first.
 <!-- latest-updates:start -->
 | Updated | Change | Version | Commit |
 | --- | --- | --- | --- |
+| Wed 02 Dec 2026, 8:27:59 PM UAE<br><sub>Wed 02 Dec 2026, 4:27:59 PM UTC</sub> | Sign-in page on phones: render on top, title, then the form in a bottom sheet | v1.0.27 | [`f0f4050`](https://github.com/jerrin-v/vector-1/commit/f0f405005c344109b45a001e9c1ef3396adc3c61) |
+| Wed 02 Dec 2026, 8:24:50 PM UAE<br><sub>Wed 02 Dec 2026, 4:24:50 PM UTC</sub> | Sign-in page: 50/50 layout, form left with stacked labels and fields, render on a light panel right | v1.0.26 | [`aa4d2bf`](https://github.com/jerrin-v/vector-1/commit/aa4d2bf231951f70e92486f9ea798564b10e132b) |
 | Wed 02 Dec 2026, 8:06:53 PM UAE<br><sub>Wed 02 Dec 2026, 4:06:53 PM UTC</sub> | No key in the repo: keys/ removed, the seal script takes the key from outside the repo | v1.0.25 | [`4452c8d`](https://github.com/jerrin-v/vector-1/commit/4452c8d00a7f0b18c90beac95539a5ffb5d9e879) |
-| Wed 02 Dec 2026, 7:47:52 PM UAE<br><sub>Wed 02 Dec 2026, 3:47:52 PM UTC</sub> | Sign-in list rules like the other repos (notes, empty lines, line-numbered errors); sign-in page mentions the user name | v1.0.24 | [`3121bfa`](https://github.com/jerrin-v/vector-1/commit/3121bfa63dc6870bc027ba8ed8a81f05d27e526b) |
-| Wed 02 Dec 2026, 7:40:22 PM UAE<br><sub>Wed 02 Dec 2026, 3:40:22 PM UTC</sub> | Sealed with age like the other repos: website in backup/, published by a workflow from the SITE_BACKUP_KEY and SITE_USERS secrets; sign-in with user name and password, no password in the repo | v1.0.23 | [`e4c9458`](https://github.com/jerrin-v/vector-1/commit/e4c94586a661a234b7131d9c68540ed8e5d98871) |
 <!-- latest-updates:end -->
 
 ## Open it
