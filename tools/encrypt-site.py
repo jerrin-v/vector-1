@@ -8,7 +8,6 @@ case-sensitive, passwords are; each password at least 8 characters). One content
 (AES-256-GCM). It is derived from all the pairs (PBKDF2-SHA256), so it stays the same between builds and visitors stay
 signed in. For each pair that key is wrapped with a key made from "username + password" (PBKDF2-SHA256,
 600,000 rounds, salt fixed per pair). No user names or passwords are stored in the output.
-Fallback: without SITE_USERS, SITE_PASSWORD alone works as a password with an empty user name.
 Secrets are read from the environment only. They are never printed or written to disk.
 
 The output holds the sign-in page, the unlock worker (sw.js), the sign-in page's font and picture (a/) and d/:
@@ -23,21 +22,31 @@ if len(sys.argv) != 3:
 src, out = sys.argv[1], sys.argv[2]
 root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 
-pairs = []
-for item in os.environ.get('SITE_USERS', '').replace('\r', '\n').replace(',', '\n').split('\n'):
-    item = item.strip()
-    if not item:
+def fail(msg):
+    sys.exit('site-lock: ' + msg)
+
+
+# SITE_USERS: one "user name:password" per line. Lines starting with # and empty lines are skipped. Each line is split
+# at its first colon. User names count without capitals; passwords exactly as typed (spaces at the very start and end
+# are dropped). At least 2 characters for a name and 8 for a password. A name can be there only once.
+pairs, seen = [], set()
+for no, line in enumerate(os.environ.get('SITE_USERS', '').replace('\r', '').split('\n'), 1):
+    line = line.strip()
+    if not line or line.startswith('#'):
         continue
-    if ':' not in item:
-        sys.exit('SITE_USERS: every entry must be username:password.')
-    u, p = item.split(':', 1)
-    pairs.append((u.strip().lower(), p))
-if not pairs and os.environ.get('SITE_PASSWORD'):
-    pairs = [('', os.environ['SITE_PASSWORD'])]
+    if ':' not in line:
+        fail(f'line {no}: no colon between the user name and the password')
+    u, p = line.split(':', 1)
+    u, p = u.strip().lower(), p.strip()
+    if len(u) < 2:
+        fail(f'line {no}: the user name needs at least 2 characters')
+    if len(p) < 8:
+        fail(f'line {no}: the password needs at least 8 characters')
+    if u in seen:
+        fail(f'line {no}: the user name is there twice')
+    seen.add(u); pairs.append((u, p))
 if not pairs:
-    sys.exit('Set the SITE_USERS secret (username:password, one per line).')
-if any(len(p) < 8 for _, p in pairs) or any(not u for u, _ in pairs if os.environ.get('SITE_USERS')):
-    sys.exit('SITE_USERS: every entry needs a user name and a password of at least 8 characters.')
+    fail('SITE_USERS is empty. It needs at least one user name:password line.')
 if not os.path.isfile(os.path.join(src, 'index.html')):
     sys.exit('The opened site has no index.html.')
 
