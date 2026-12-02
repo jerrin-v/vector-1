@@ -11,9 +11,9 @@ The last 3 updates pushed here, newest first.
 <!-- latest-updates:start -->
 | Updated | Change | Version | Commit |
 | --- | --- | --- | --- |
+| Wed 02 Dec 2026, 6:35:01 PM UAE<br><sub>Wed 02 Dec 2026, 2:35:01 PM UTC</sub> | Every page top like Home: full screen height, same title size, picture filling the space, scroll-down arrow; new Specifications title and picture; laptop in the Software page top | v1.0.20 | [`5402643`](https://github.com/jerrin-v/vector-1/commit/54026439ce1c97b32e1f286cafb115d67f9a90ab) |
 | Wed 02 Dec 2026, 6:22:41 PM UAE<br><sub>Wed 02 Dec 2026, 2:22:41 PM UTC</sub> | Page tops redesigned like Home: centred title with a machine picture below; Contact reads "Let's talk.", Gallery title on one line | v1.0.19 | [`0371f71`](https://github.com/jerrin-v/vector-1/commit/0371f71554dce8ad461c47e58224f9ae60e7ebdc) |
 | Wed 02 Dec 2026, 5:56:11 PM UAE<br><sub>Wed 02 Dec 2026, 1:56:11 PM UTC</sub> | Headings centred on every page, Home included; smaller gap above page titles | v1.0.18 | [`19f1043`](https://github.com/jerrin-v/vector-1/commit/19f1043ff4c5af382d4d65a68c59760aed29a347) |
-| Wed 02 Dec 2026, 5:40:39 PM UAE<br><sub>Wed 02 Dec 2026, 1:40:39 PM UTC</sub> | Software page added after Applications; no text larger than 160 px on big screens | v1.0.17 | [`dbe5a8a`](https://github.com/jerrin-v/vector-1/commit/dbe5a8af377027109fb4b27caebceff92dddbf05) |
 <!-- latest-updates:end -->
 
 ## Open it
