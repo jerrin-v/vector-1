@@ -11,9 +11,9 @@ The last 3 updates pushed here, newest first.
 <!-- latest-updates:start -->
 | Updated | Change | Version | Commit |
 | --- | --- | --- | --- |
+| Wed 02 Dec 2026, 5:40:39 PM UAE<br><sub>Wed 02 Dec 2026, 1:40:39 PM UTC</sub> | Software page added after Applications; no text larger than 160 px on big screens | v1.0.17 | [`dbe5a8a`](https://github.com/jerrin-v/vector-1/commit/dbe5a8af377027109fb4b27caebceff92dddbf05) |
 | Wed 02 Dec 2026, 1:44:45 PM UAE<br><sub>Wed 02 Dec 2026, 9:44:45 AM UTC</sub> | One style only (Style 4): other styles and the style switch removed, password screen restyled to match | v1.0.16 | [`5a36733`](https://github.com/jerrin-v/vector-1/commit/5a3673314fc8c3b77e3774da696b017da0aec3c3) |
 | Wed 02 Dec 2026, 1:22:16 PM UAE<br><sub>Wed 02 Dec 2026, 9:22:16 AM UTC</sub> | Style switch opens the home page of the chosen style | v1.0.15 | [`e2cb049`](https://github.com/jerrin-v/vector-1/commit/e2cb049967a4b049f3f29b319dbb1b4c24a28390) |
-| Wed 02 Dec 2026, 1:17:43 PM UAE<br><sub>Wed 02 Dec 2026, 9:17:43 AM UTC</sub> | Style switch opens the same page in the chosen style | v1.0.14 | [`ba67c7f`](https://github.com/jerrin-v/vector-1/commit/ba67c7f0e71830f9ded2fddeaf08fe42a29c2cbb) |
 <!-- latest-updates:end -->
 
 ## Open it
