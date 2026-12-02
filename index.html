@@ -34,11 +34,34 @@ button:hover:not(:disabled){background:var(--ink)}button:disabled{opacity:.6;cur
 .media img{animation:arrive 1.4s var(--ease) .2s both}
 @media(max-width:63.99rem){.mid{display:flex;flex-direction:column;align-items:stretch;gap:8px;bottom:5vh}h1{font-size:max(44px,13vw);white-space:normal}.media{flex:1}.media img{object-position:50% 50%}.orb{left:50%;top:66%}.lines .a{left:8%}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
-</style></head>
+label{position:static;width:auto;height:auto;overflow:visible;clip:auto;display:block;font-size:14px;line-height:20px;font-weight:500;margin:0 0 8px;color:var(--ink)}
+label[for=p]{margin-top:16px}
+form{flex-direction:column;flex-wrap:nowrap;gap:0;width:100%;max-width:400px;margin-top:32px}
+input{width:100%;border-radius:12px;padding:12px 16px;font-size:16px;line-height:24px}
+button{margin-top:24px;width:100%;border-radius:12px;padding:12px 24px;font-size:16px;line-height:24px}
+
+.orb,.floor,.lines{display:none}
+.mid{left:0;right:0;top:0;bottom:0;display:grid;grid-template-columns:1fr 1fr;gap:0;align-items:stretch}
+.text{justify-content:center;padding:120px var(--pm) 96px;max-width:none}
+.text>*{max-width:480px}
+h1{font-size:min(88px,4.6vw,10vh);white-space:nowrap}
+.lead{font-size:18px;max-width:24em}
+.media{padding:0;position:relative;overflow:hidden}
+.media img{position:absolute;inset:12%;width:76%;height:76%;object-position:50% 50%}
+.foot{right:auto;width:calc(50% - 2 * var(--pm))}
+@media(max-width:63.99rem){
+ .hero{height:auto;min-height:100svh}
+ .mid{position:relative;inset:auto;display:flex;flex-direction:column-reverse}
+ .mid{padding-top:92px}.media{height:36vh;min-height:240px;margin:0 var(--pm);border-radius:24px}.media img{inset:10%;width:80%;height:80%}
+ .text{padding:32px var(--pm) 72px}.text>*{max-width:none}
+ h1{font-size:max(40px,11vw);white-space:normal}form{max-width:none}
+ .brand{z-index:4}.foot{width:auto;right:var(--pm)}
+}
+.media{background:radial-gradient(ellipse at 50% 60%,#cfe9df 0%,#dfece6 45%,#e6ebe7 100%);border-left:1px solid #d3d8d4}</style></head>
 <body><main class="hero"><div class="lines" aria-hidden="true"><i class="v a"></i><i class="v b"></i><i class="h"></i><i class="pip"></i></div><div class="orb" aria-hidden="true"></div><div class="floor" aria-hidden="true"></div>
 <div class="brand"><img src="a/mark.svg" alt="" width="26" height="26"><span>Vector 1</span></div>
 <div class="mid"><div class="text"><span class="lab">Private preview</span><h1>Vector 1<br><i>Private preview.</i></h1><p class="lead">Enter the user name and password you were given to open the preview.</p>
-<form id="f"><label for="u">User name</label><input id="u" type="text" placeholder="User name" autocomplete="username" autocapitalize="none" spellcheck="false" required autofocus><label for="p">Password</label><input id="p" type="password" placeholder="Password" autocomplete="current-password" required><button id="b" type="submit">Open</button></form>
+<form id="f"><label for="u">User name</label><input id="u" type="text" placeholder="Enter your user name" autocomplete="username" autocapitalize="none" spellcheck="false" required autofocus><label for="p">Password</label><input id="p" type="password" placeholder="Enter your password" autocomplete="current-password" required><button id="b" type="submit">Sign in</button></form>
 <p id="msg" role="alert"></p><noscript><p class="note">This page needs JavaScript to unlock the preview.</p></noscript></div>
 <div class="media"><img src="a/hero.webp" alt="Vector 1"></div></div>
 <p class="foot">Internal preview. Not for public release.</p></main>
@@ -48,7 +71,7 @@ button:hover:not(:disabled){background:var(--ink)}button:disabled{opacity:.6;cur
   // the user name and password (PBKDF2-SHA256). The right pair opens one copy; the key is kept in this browser only.
   var f = document.getElementById('f'), u = document.getElementById('u'), p = document.getElementById('p'), b = document.getElementById('b'), msg = document.getElementById('msg');
   var enc = new TextEncoder();
-  function say(t) { msg.textContent = t; b.disabled = false; b.textContent = 'Open'; }
+  function say(t) { msg.textContent = t; b.disabled = false; b.textContent = 'Sign in'; }
   function b64(s) { var r = atob(s), a = new Uint8Array(r.length); for (var i = 0; i < r.length; i++) a[i] = r.charCodeAt(i); return a; }
   function store(key) { return new Promise(function (ok, no) { var r = indexedDB.open('v1', 1); r.onupgradeneeded = function () { r.result.createObjectStore('k'); }; r.onerror = function () { no(r.error); };
     r.onsuccess = function () { var t = r.result.transaction('k', 'readwrite'); t.objectStore('k').put(key, 'key'); t.oncomplete = ok; t.onerror = function () { no(t.error); }; }; }); }
@@ -60,7 +83,7 @@ button:hover:not(:disabled){background:var(--ink)}button:disabled{opacity:.6;cur
     return crypto.subtle.decrypt({ name: 'AES-GCM', iv: s.subarray(0, 12) }, kek, s.subarray(12)).catch(function () { return tryAll(kek, slots, i + 1); });
   }
   f.addEventListener('submit', function (e) {
-    e.preventDefault(); msg.textContent = ''; b.disabled = true; b.textContent = 'Opening';
+    e.preventDefault(); msg.textContent = ''; b.disabled = true; b.textContent = 'Signing in';
     var c = u.value.trim().toLowerCase() + '\n' + p.value.trim(), k, key;
     fetch('d/k.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (j) {
       k = j; return crypto.subtle.digest('SHA-256', enc.encode('vector-1 site salt v1\u0000' + c));
