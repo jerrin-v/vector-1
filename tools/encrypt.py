@@ -18,7 +18,9 @@ src, root = sys.argv[1], sys.argv[2]
 pw = os.environ.get('SITE_PASSWORD')
 if not pw:
     sys.exit('Set SITE_PASSWORD first.')
-salt = secrets.token_bytes(16)
+# The salt is kept from the last build, so a visitor who already unlocked the site stays unlocked after an update.
+_kj = os.path.join(root, 'd', 'k.json')
+salt = bytes.fromhex(json.load(open(_kj))['salt']) if os.path.exists(_kj) else secrets.token_bytes(16)
 key = PBKDF2HMAC(algorithm=hashes.SHA256(), length=32, salt=salt, iterations=ROUNDS).derive(pw.encode())
 aes = AESGCM(key)
 
