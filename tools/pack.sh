@@ -1,16 +1,22 @@
 #!/bin/sh
-# Seals the plain Vector 1 website folder into backup/ with the backup public key (keys/backup-recipient.txt).
-# Sealing needs no secret: only the private key (the SITE_BACKUP_KEY secret, and the key file on Jerrin's Mac)
-# can open it again. Pushing a new backup starts the "Publish site" workflow.
+# Seals the plain Vector 1 website folder into backup/vector-1-site.tar.gz.age with age.
+# No key is kept in this repo. Give the public key (the line starting age1) as the second argument, or the path of
+# the private key file, from which the public key is worked out. Pushing a new backup starts the "Publish site" workflow.
 #
-#   sh tools/pack.sh "/path/to/Style 4" "Change line for the log"
+#   sh tools/pack.sh "/path/to/website folder" age1...
+#   sh tools/pack.sh "/path/to/website folder" /path/to/Vector-1-private-key.txt
 set -e
 cd "$(dirname "$0")/.."
 command -v age >/dev/null 2>&1 || { echo "age is not installed: brew install age (Mac) or apt-get install -y age (Linux)" >&2; exit 1; }
-src=$1
-[ -f "$src/index.html" ] && [ -f "$src/technology.html" ] || { echo "usage: sh tools/pack.sh <site folder> (the folder with index.html, technology.html, img/ ...)" >&2; exit 2; }
+src=$1; to=$2
+[ -f "$src/index.html" ] && [ -f "$src/technology.html" ] || { echo "usage: sh tools/pack.sh <website folder> <public key | private key file>" >&2; exit 2; }
+case "$to" in
+  age1*) rcpt=$to ;;
+  *) [ -f "$to" ] || { echo "give the public key (age1...) or the private key file as the second argument" >&2; exit 2; }
+     rcpt=$(age-keygen -y "$to") ;;
+esac
 mkdir -p backup
-tar -czf - -C "$src" --exclude='.DS_Store' --exclude='_source' . | age -R keys/backup-recipient.txt -o backup/vector-1-site.tar.gz.age
+tar -czf - -C "$src" --exclude='.DS_Store' --exclude='_source' . | age -r "$rcpt" -o backup/vector-1-site.tar.gz.age
 n=$(find "$src" -type f -not -name '.DS_Store' -not -path '*/_source/*' | wc -l | tr -d ' ')
 printf 'Vector 1 website, Style 4 · %s files · sealed %s\n' "$n" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > backup/BUILD.txt
 echo "sealed $src ($n files) into backup/vector-1-site.tar.gz.age"

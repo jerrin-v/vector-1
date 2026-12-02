@@ -30,12 +30,11 @@ The last 3 updates pushed here, newest first.
 ## What's in this repo
 
 - `backup/` — the website, sealed with [age](https://age-encryption.org), and the build it holds.
-- `keys/backup-recipient.txt` — the public key the backup is sealed with. It can seal, not open.
 - `index.html`, `sw.js`, `a/` — the sign-in page and the script that unlocks the pages in the browser.
 - `tools/` — seals a new version, encrypts the website for the sign-ins, and keeps the table above up to date.
 - `.github/workflows/publish.yml` — opens the backup with the `SITE_BACKUP_KEY` secret, encrypts it for the sign-ins in the `SITE_USERS` secret and publishes it to GitHub Pages.
 
-No password and no plain website file is stored in this repo. **If the website is ever gone, see [RESTORE.md](RESTORE.md).**
+No key, no password and no plain website file is stored in this repo. **If the website is ever gone, see [RESTORE.md](RESTORE.md).**
 
 ---
 
