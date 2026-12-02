@@ -1,0 +1,2 @@
+# Public key of the Vector 1 website backup (backup/vector-1-site.tar.gz.age). It can seal, not open.
+age1cyyvlvtq3r9d40mvyueaqnck3700unnpqekfww3mccqmg36789rqukg30p

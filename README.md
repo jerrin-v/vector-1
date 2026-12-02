@@ -19,14 +19,24 @@ The last 3 updates pushed here, newest first.
 ## Open it
 
 1. **Open the website** above in Chrome, Edge, Firefox or Safari.
-2. **Enter the password.** The pages are unlocked in your browser and stay open on that device.
+2. **Sign in** with your user name and password. The pages are unlocked in your browser and stay open on that device.
 
-## What is here
+## Update it
 
-- `index.html` — the password page.
-- `sw.js` — unlocks the pages and pictures in the browser after the right password.
-- `d/` — the website, sealed (AES-256-GCM; the key is made from the password with PBKDF2-SHA256, 600,000 rounds). Nothing in it can be read without the password.
-- `a/` — the font and picture used by the password page.
-- `tools/` — seals a new version of the site and keeps the table above up to date.
+1. **Ask Claude for the change.** Nothing is pushed here before Jerrin says "Push".
+2. The new website is sealed into `backup/` and pushed. The **Publish site** workflow puts it online a minute or two later.
+3. The update shows in the table above.
 
-The password is not stored in this repository. The plain website files are never committed.
+## What's in this repo
+
+- `backup/` — the website, sealed with [age](https://age-encryption.org), and the build it holds.
+- `keys/backup-recipient.txt` — the public key the backup is sealed with. It can seal, not open.
+- `index.html`, `sw.js`, `a/` — the sign-in page and the script that unlocks the pages in the browser.
+- `tools/` — seals a new version, encrypts the website for the sign-ins, and keeps the table above up to date.
+- `.github/workflows/publish.yml` — opens the backup with the `SITE_BACKUP_KEY` secret, encrypts it for the sign-ins in the `SITE_USERS` secret and publishes it to GitHub Pages.
+
+No password and no plain website file is stored in this repo. **If the website is ever gone, see [RESTORE.md](RESTORE.md).**
+
+---
+
+© 2026 Jerrin Varghese. All rights reserved.

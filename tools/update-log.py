@@ -12,7 +12,7 @@ import datetime, os, re, subprocess, sys
 
 KEEP = 3
 START, END = '<!-- latest-updates:start -->', '<!-- latest-updates:end -->'
-LOG_SUBJECT = 'README:'
+LOG_SUBJECT = "README:"
 UAE = datetime.timezone(datetime.timedelta(hours=4), 'UAE')
 REPO = os.environ.get('GITHUB_REPOSITORY', 'jerrin-v/vector-1')
 root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
