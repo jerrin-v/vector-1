@@ -11,9 +11,9 @@ The last 3 updates pushed here, newest first.
 <!-- latest-updates:start -->
 | Updated | Change | Version | Commit |
 | --- | --- | --- | --- |
+| Thu 03 Dec 2026, 11:08:44 AM UAE<br><sub>Thu 03 Dec 2026, 7:08:44 AM UTC</sub> | One fixed page margin, no line before hero tags, phone heroes stacked with fixed gaps, smaller phone header; sign-in picture shadow no longer cut on phones | v1.0.28 | [`406b98b`](https://github.com/jerrin-v/vector-1/commit/406b98bbbdf752251e4949644778c399d2477adb) |
 | Wed 02 Dec 2026, 8:27:59 PM UAE<br><sub>Wed 02 Dec 2026, 4:27:59 PM UTC</sub> | Sign-in page on phones: render on top, title, then the form in a bottom sheet | v1.0.27 | [`f0f4050`](https://github.com/jerrin-v/vector-1/commit/f0f405005c344109b45a001e9c1ef3396adc3c61) |
 | Wed 02 Dec 2026, 8:24:50 PM UAE<br><sub>Wed 02 Dec 2026, 4:24:50 PM UTC</sub> | Sign-in page: 50/50 layout, form left with stacked labels and fields, render on a light panel right | v1.0.26 | [`aa4d2bf`](https://github.com/jerrin-v/vector-1/commit/aa4d2bf231951f70e92486f9ea798564b10e132b) |
-| Wed 02 Dec 2026, 8:06:53 PM UAE<br><sub>Wed 02 Dec 2026, 4:06:53 PM UTC</sub> | No key in the repo: keys/ removed, the seal script takes the key from outside the repo | v1.0.25 | [`4452c8d`](https://github.com/jerrin-v/vector-1/commit/4452c8d00a7f0b18c90beac95539a5ffb5d9e879) |
 <!-- latest-updates:end -->
 
 ## Open it
