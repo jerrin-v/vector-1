@@ -68,6 +68,16 @@ h1{font-size:min(88px,4.6vw,10vh);white-space:nowrap}
 
 .media{background:radial-gradient(ellipse at 50% 60%,#cfe9df 0%,#dfece6 45%,#e6ebe7 100%);border-left:1px solid #d3d8d4}.sh{display:none;margin:0;font-size:32px;line-height:40px;font-weight:500;letter-spacing:-.02em}
 
+
+/* 3 Dec 2026: same fixed page margin as the site, no line before the tag, smaller phone logo, the picture's shadow no longer cut on phones, full-width sheet on tablets */
+:root{--pm:20px}@media(min-width:64rem){:root{--pm:40px}}
+.lab:before{display:none}
+@media(max-width:63.99rem){
+ .brand{height:64px;font-size:16px;gap:8px}.brand img{width:20px;height:20px}
+ .mid{padding-top:64px}
+ .text>*{max-width:none}
+ .media{overflow:visible}.media img{inset:4% 12% 16%;width:76%;height:80%}
+}
 </style></head>
 <body><main class="hero"><div class="lines" aria-hidden="true"><i class="v a"></i><i class="v b"></i><i class="h"></i><i class="pip"></i></div><div class="orb" aria-hidden="true"></div><div class="floor" aria-hidden="true"></div>
 <div class="brand"><img src="a/mark.svg" alt="" width="26" height="26"><span>Vector 1</span></div>
