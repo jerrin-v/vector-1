@@ -1,0 +1,82 @@
+# Publishes the password-protected Vector 1 website to GitHub Pages: https://jerrin-v.github.io/vector-1/
+#
+# The repo holds the website only sealed (backup/vector-1-site.tar.gz.age). This workflow:
+#   1. opens it with the SITE_BACKUP_KEY secret,
+#   2. encrypts every file for the sign-ins in the SITE_USERS secret (tools/encrypt-site.py),
+#   3. publishes the result to GitHub Pages.
+# Both secrets live in Settings → Secrets and variables → Actions. Neither is ever printed or committed.
+# Runs on every push to main, and by hand from Actions → Publish site → Run workflow (use that after changing a sign-in).
+name: Publish site
+
+on:
+  push:
+    branches: [main]
+    paths: ['backup/**', 'tools/**', 'index.html', 'sw.js', '404.html', 'a/**', '.github/workflows/publish.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy1.outputs.page_url || steps.deploy2.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Check the secrets
+        env:
+          SITE_USERS: ${{ secrets.SITE_USERS }}
+          SITE_BACKUP_KEY: ${{ secrets.SITE_BACKUP_KEY }}
+        run: |
+          if [ -z "$SITE_BACKUP_KEY" ]; then echo "::error::SITE_BACKUP_KEY is not set. Add it in Settings > Secrets and variables > Actions. Nothing was published."; exit 1; fi
+          if [ -z "$SITE_USERS" ]; then echo "::error::SITE_USERS is not set (one username:password per line). Add it in Settings > Secrets and variables > Actions. Nothing was published."; exit 1; fi
+          echo "Secrets are set."
+
+      - name: Install age
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq age >/dev/null
+
+      - name: Open the sealed website
+        env:
+          SITE_BACKUP_KEY: ${{ secrets.SITE_BACKUP_KEY }}
+        run: |
+          umask 077
+          printf '%s\n' "$SITE_BACKUP_KEY" > "$RUNNER_TEMP/backup-key.txt"
+          mkdir -p "$RUNNER_TEMP/site"
+          age -d -i "$RUNNER_TEMP/backup-key.txt" backup/vector-1-site.tar.gz.age | tar -xz -C "$RUNNER_TEMP/site"
+          rm -f "$RUNNER_TEMP/backup-key.txt"
+          echo "Opened:"; cat backup/BUILD.txt
+
+      - name: Encrypt the website for the sign-ins
+        env:
+          SITE_USERS: ${{ secrets.SITE_USERS }}
+        run: |
+          pip install --quiet cryptography
+          python3 tools/encrypt-site.py "$RUNNER_TEMP/site" _site
+          rm -rf "$RUNNER_TEMP/site"
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      # GitHub sometimes can't find the just-uploaded artifact; a second try a little later works.
+      - id: deploy1
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+
+      - if: steps.deploy1.outcome == 'failure'
+        run: sleep 45
+
+      - id: deploy2
+        if: steps.deploy1.outcome == 'failure'
+        uses: actions/deploy-pages@v4

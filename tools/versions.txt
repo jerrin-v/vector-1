@@ -1,0 +1,7 @@
+# Major versions of the website. Each line: <major> <site updates before it>.
+# Version = v<major>.<x>.<y>, counting site updates after that number (y runs 0-99).
+# v1 started at the first update. v2 starts after v1.0.33 (the last release of the first design, Style 4).
+1 0
+2 33
+# v3 starts after v2.0.11 (the last release of the second design, Style 5): the business product site.
+3 44
